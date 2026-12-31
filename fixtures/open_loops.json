@@ -1,0 +1,35 @@
+{
+  "Architectural Handover Notes": {
+    "Intent Documentation": "The handover package is split into four artifacts so a human reader and a machine successor receive the same Four Pillars.",
+    "Design Constraints": "Zero third-party crates. No unsafe code. The validator refuses a package that omits a named pillar or section.",
+    "Dependency Map": "A successor reads this package before continuing the delegated task. The orchestrator treats Context Acquisition Complete as the proceed signal.",
+    "Logic Rationale": "Open Loops are recorded rather than dropped, because Knowledge Traces require an Unresolved Questions debt log."
+  },
+  "Interface Contracts": {
+    "Input/Output Schema": "Input is one JSON object whose keys are the SCP pillar titles, section titles, Active Threads, Open Loops, trace_log.txt, and context_snapshot. Output is the four SCP artifacts.",
+    "State Expectations": "The output directory is writable. The successor reads all four artifacts before proceeding.",
+    "Side-Effect Registry": "Generation writes handoff.md, contract.json, trace_log.txt, and context_snapshot into the caller-supplied directory.",
+    "Protocol Versioning": "SCP 1.0 DRAFT."
+  },
+  "Failure Modes & Edge Cases": {
+    "Error Signatures": "MISSING_PILLAR names an omitted pillar. DIGEST_MISMATCH:contract.json names a tampered contract.",
+    "Known Weak Points": "SCP v1.0 does not publish a JSON Schema or a context_snapshot serialization. Those remain NOT-READY.",
+    "Recovery Procedures": "Regenerate the four artifacts from the structured input, then re-run validation before the successor proceeds.",
+    "Edge Case Catalog": "An empty section body is refused as EMPTY_SECTION. A listed Open Loop fires the pre-handover audit."
+  },
+  "Knowledge Traces": {
+    "Provenance Links": "docs/source/Succession_Continuity_Protocol.md, SHA-256 c5b0aa57a3a17a6c0324e377e7e97cca3e035df8600e40e4b57e7844280057ba.",
+    "Mental Model Mapping": "Handover is a transfer of the Four Pillars, checked again by the successor before work resumes.",
+    "Unresolved Questions": "The designated workspace path for Commit and Signal is not named in SCP v1.0.",
+    "Search Heuristics": "Read docs/source/Succession_Continuity_Protocol.md for the pillar and artifact names. Read PRE-REGISTRATION.md for the frozen kills."
+  },
+  "Active Threads": [
+    "emit the four SCP artifacts",
+    "re-check the Four Pillars"
+  ],
+  "Open Loops": [
+    "rate-limit retry policy unverified"
+  ],
+  "trace_log.txt": "generator fixture: conforming pillars, with one seeded unresolved Open Loop.",
+  "context_snapshot": "state: fixture-open-loop; open-loops: 1"
+}

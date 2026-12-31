@@ -1,0 +1,32 @@
+[package]
+name = "scp-handoff"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT OR Apache-2.0"
+description = "SCP v1.0 handover artifact generator and validator: handoff.md, contract.json, trace_log.txt, and context_snapshot against the Four Pillars."
+repository = "https://github.com/SuperInstance/scp-handoff"
+homepage = "https://github.com/SuperInstance/scp-handoff"
+readme = "README.md"
+publish = false
+keywords = ["handoff", "continuity", "verification", "receipts", "protocol"]
+categories = ["development-tools"]
+exclude = ["target/", "target-msrv/"]
+
+[lib]
+name = "scp_handoff"
+path = "src/lib.rs"
+
+[[bin]]
+name = "scp-handoff"
+path = "src/main.rs"
+
+[[example]]
+name = "summary"
+path = "examples/summary.rs"
+
+[[test]]
+name = "handoff"
+path = "tests/handoff.rs"
+
+[dependencies]
