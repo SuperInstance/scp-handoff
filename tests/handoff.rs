@@ -11,12 +11,19 @@ use scp_handoff::{
     PILLAR_ARCHITECTURAL, PILLAR_FAILURE, PILLAR_INTERFACE, PILLAR_KNOWLEDGE,
 };
 
+fn scratch_root() -> PathBuf {
+    match std::env::var_os("TMPDIR") {
+        Some(dir) if !dir.is_empty() => PathBuf::from(dir),
+        _ => std::env::temp_dir(),
+    }
+}
+
 fn scratch(label: &str) -> PathBuf {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
         .as_nanos();
-    let dir = PathBuf::from("/home/proart/tmp").join(format!("scp-handoff-{label}-{nanos}"));
+    let dir = scratch_root().join(format!("scp-handoff-{label}-{nanos}"));
     fs::create_dir_all(&dir).expect("scratch dir");
     dir
 }

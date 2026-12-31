@@ -82,6 +82,23 @@ Clean omission of `Knowledge Traces` from both `handoff.md` and
 `MISSING_PILLAR:Knowledge Traces` twice (once per artifact). Acquire did
 not confirm.
 
+## CI
+
+First push `a59c2777f5541a7b3849764f62acaf3a59628e37`, run
+https://github.com/SuperInstance/scp-handoff/actions/runs/53055953578
+concluded **failure**. `cargo test --all-targets` on ubuntu-latest:
+3/10 integration tests passed, 7/10 failed. Each failure was
+`Permission denied` creating a scratch directory under the hardcoded
+path `/home/proart/tmp`. The three tests that do not write a package
+passed: K-LOOP, S-SHA, S-ORDER.
+
+The scratch root was then taken from `TMPDIR`, falling back to the
+process temp directory. Kill expected tokens were not changed.
+PRE-REGISTRATION.md hash stayed
+`6864afebb5b41c90eb2c3134d13b1a12209037ecce470794807bbf0548031eef`.
+Local gates after that fix: stable 11/11, MSRV 1.70.0 11/11, clippy
+clean, fmt clean.
+
 ## What this run does not show
 
 A pass is a presence and digest check against the names in SCP v1.0

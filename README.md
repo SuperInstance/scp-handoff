@@ -55,13 +55,16 @@ Workflow steps the crate implements:
 ```rust
 use scp_handoff::{acquire, generate_from_json, validate_dir};
 
-let dir = std::path::Path::new("/home/proart/tmp/scp-handoff-doctest");
-std::fs::create_dir_all(dir).expect("scratch directory");
-generate_from_json(scp_handoff::conforming_fixture_json(), dir)
+let root = std::env::var_os("TMPDIR")
+    .map(std::path::PathBuf::from)
+    .unwrap_or_else(std::env::temp_dir);
+let dir = root.join("scp-handoff-doctest");
+std::fs::create_dir_all(&dir).expect("scratch directory");
+generate_from_json(scp_handoff::conforming_fixture_json(), &dir)
     .expect("the conforming fixture generates");
-assert!(validate_dir(dir).accepted());
+assert!(validate_dir(&dir).accepted());
 assert_eq!(
-    acquire(dir).phrase(),
+    acquire(&dir).phrase(),
     Some("Context Acquisition Complete")
 );
 ```
@@ -70,9 +73,9 @@ Command line, after `cargo build`:
 
 ```text
 scp-handoff audit fixtures/conforming.json
-scp-handoff generate fixtures/conforming.json /home/proart/tmp/scp-handoff-out
-scp-handoff validate /home/proart/tmp/scp-handoff-out
-scp-handoff acquire /home/proart/tmp/scp-handoff-out
+scp-handoff generate fixtures/conforming.json "$TMPDIR/scp-handoff-out"
+scp-handoff validate "$TMPDIR/scp-handoff-out"
+scp-handoff acquire "$TMPDIR/scp-handoff-out"
 ```
 
 A refusal prints a closed token, for example
