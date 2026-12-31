@@ -99,6 +99,13 @@ PRE-REGISTRATION.md hash stayed
 Local gates after that fix: stable 11/11, MSRV 1.70.0 11/11, clippy
 clean, fmt clean.
 
+Second push `d333e07271c1b05a182d643c136c30c199880fa6`, run
+https://github.com/SuperInstance/scp-handoff/actions/runs/53056092316
+concluded **success**. `cargo test --all-targets` reported the
+integration battery 10/10. Steps Run tests, Run clippy, and Check
+formatting all succeeded. The README doctest is outside `--all-targets`;
+it passed 1/1 on the local stable and 1.70.0 runs.
+
 ## What this run does not show
 
 A pass is a presence and digest check against the names in SCP v1.0
