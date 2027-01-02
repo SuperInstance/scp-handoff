@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2027-01-01
+
+Prose hygiene patch. No code change. Present-tense unpublished claims
+are corrected to publication truth: `scp-handoff` 0.1.0 is live on crates.io.
+Historical build-session measurements and dated HTTP 404 records stay.
+`src/` and `tests/` are unchanged.
+
 ## 0.1.0
 
 - Generate SCP v1.0 handover artifacts `handoff.md`, `contract.json`,
@@ -10,4 +17,4 @@
 - Run the pre-handover Active Threads / Open Loops audit.
 - Successor verification returns `Context Acquisition Complete` only when
   validation accepts.
-- Unpublished. `publish = false`.
+- Unpublished at the 0.1.0 session. `publish = false` at that session. Subsequently published on crates.io.

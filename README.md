@@ -113,6 +113,10 @@ and sections, and that `contract.json` matches its recorded digest. It
 does not mean the successor can resume the original task, and it does
 not certify the truth of the notes.
 
-This crate is unpublished. `publish = false`.
+This crate was unpublished at the 0.1.0 session. `publish = false` at that session. Subsequently published on crates.io (max 0.1.0 at this prose correction).
 
 License: MIT OR Apache-2.0.
+
+## License
+
+MIT OR Apache-2.0 — see [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).
